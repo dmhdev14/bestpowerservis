@@ -561,27 +561,31 @@ const isLinkActive = (href: string) => {
   }
 
   @media (max-width: 1024px) {
-    header { padding: 14px 0; }
+    header { padding: 12px 0; }
     header.scrolled { padding: 10px 0; }
     .nav-container { padding: 0 24px; gap: 0; }
     .nav-links { display: none; }
     .hamburger { display: flex; }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 768px) {
+    header { padding: 10px 0; }
     .nav-container { padding: 0 16px; }
     .nav-logo { gap: 10px; }
     .nav-logo img { height: 36px; width: auto; }
-    .nav-logo-text { font-size: 1.08rem; }
+    .nav-logo-text { font-size: clamp(0.96rem, 4.2vw, 1.12rem); }
     .mobile-menu {
       padding: 0 20px;
+      background: #0A0A0A;
     }
     .mobile-menu.open {
-      padding: 12px 20px 22px;
+      max-height: calc(100dvh - 58px);
+      padding: 14px 20px 28px;
+      background: #0A0A0A;
     }
     .mobile-link {
-      padding: 12px 0;
-      font-size: 0.95rem;
+      padding: 14px 0;
+      font-size: 0.96rem;
     }
   }
 </style>

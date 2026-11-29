@@ -6,21 +6,11 @@ export interface CapabilityItem {
   desc: string;
 }
 
-export interface SolutionCardItem {
-  num: string;
-  title: string;
-  desc: string;
-  badge: string;
-}
-
 export interface Props {
   pageTitle: string;
   pageDescription: string;
-  breadcrumbCurrent?: string;
-  chipBadge?: string;
   titleMain: string;
   titleHighlight: string;
-  tagline?: string;
   narrativeLead?: string;
   narrativeCol1?: string;
   narrativeCol2?: string;
@@ -29,30 +19,17 @@ export interface Props {
   showShowcase?: boolean;
   image?: string;
   imageAlt?: string;
-  imageBadge?: string;
   showcaseTag?: string;
   showcaseHeading?: string;
   showcaseDesc?: string;
   capabilities?: CapabilityItem[];
-  suiteChip?: string;
-  suiteTitle?: string;
-  suiteDesc?: string;
-  items?: SolutionCardItem[];
-  spanLastCard?: boolean;
-  dockChip?: string;
-  dockTitle?: string;
-  dockDesc?: string;
-  waText?: string;
 }
 
 const {
   pageTitle,
   pageDescription,
-  breadcrumbCurrent,
-  chipBadge,
   titleMain,
   titleHighlight,
-  tagline,
   narrativeLead,
   narrativeCol1,
   narrativeCol2,
@@ -61,20 +38,10 @@ const {
   showShowcase = true,
   image,
   imageAlt,
-  imageBadge,
   showcaseTag,
   showcaseHeading,
   showcaseDesc,
   capabilities,
-  suiteChip,
-  suiteTitle,
-  suiteDesc,
-  items,
-  spanLastCard = false,
-  dockChip,
-  dockTitle,
-  dockDesc,
-  waText,
 } = Astro.props;
 ---
 
@@ -664,21 +631,61 @@ const {
 
   @media (max-width: 768px) {
     .service-page {
-      padding: 95px 0 65px;
+      padding: 88px 0 60px;
     }
     .service-hero {
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
-    .service-narrative-card {
-      padding: 20px 18px;
+    .service-title {
+      font-size: clamp(1.95rem, 8.5vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    .service-narrative-card,
+    .service-narrative-card.enhanced-card {
+      padding: 18px 16px;
+      margin-bottom: 22px;
+    }
+    .narrative-lead-text {
+      font-size: 0.96rem;
+    }
+    .narrative-body-text {
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .narrative-highlights-pills {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .highlight-pill {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      box-sizing: border-box;
     }
     .narrative-sub-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
+    }
+    .showcase-media {
+      height: 220px;
+    }
+    .showcase-content {
+      padding: 22px 18px;
+    }
+    .showcase-heading {
+      font-size: 1.55rem;
+    }
+    .showcase-desc {
+      font-size: 0.86rem;
+      margin-bottom: 18px;
     }
     .capabilities-grid {
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 10px;
+    }
+    .cap-item {
+      padding: 10px 12px;
     }
   }
 

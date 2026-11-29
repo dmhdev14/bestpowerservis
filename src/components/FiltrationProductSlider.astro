@@ -610,13 +610,6 @@ const vesselProducts = [
     box-shadow: 0 0 8px rgba(201, 146, 42, 0.8);
   }
 
-  .prompt-text {
-    font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.68);
-    margin: 0;
-    line-height: 1.5;
-  }
-
   /* =========================================
      CATEGORY SWITCHER TABS (2 Options)
      ========================================= */
@@ -685,21 +678,6 @@ const vesselProducts = [
     color: #e8b84b;
   }
 
-  .tab-count {
-    font-size: 0.68rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .switcher-tab.active .tab-count {
-    background: rgba(201, 146, 42, 0.25);
-    color: #f3cf7a;
-  }
-
   /* =========================================
      VIEWPORT & MAIN SLIDE TRACK
      ========================================= */
@@ -766,84 +744,6 @@ const vesselProducts = [
     height: 6px;
     background: #e8b84b;
     border-radius: 50%;
-  }
-
-  /* Brand Filter Pills */
-  .brand-filter-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .filter-pill {
-    padding: 6px 14px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(0, 0, 0, 0.35);
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .filter-pill:hover {
-    color: #ffffff;
-    border-color: rgba(201, 146, 42, 0.4);
-    background: rgba(201, 146, 42, 0.08);
-  }
-
-  .filter-pill.active {
-    background: rgba(201, 146, 42, 0.2);
-    color: #f3cf7a;
-    border-color: rgba(201, 146, 42, 0.6);
-    box-shadow: 0 0 12px rgba(201, 146, 42, 0.2);
-  }
-
-  /* Subtabs (for Vessel) */
-  .sheet-subtabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 4px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .subtab-btn {
-    padding: 6px 14px;
-    border-radius: 6px;
-    border: none;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .subtab-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .subtab-btn.active {
-    background: rgba(201, 146, 42, 0.18);
-    color: #f3cf7a;
-    border: 1px solid rgba(201, 146, 42, 0.4);
-  }
-
-  .sheet-counter {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.08em;
-  }
-
-  .sheet-counter span {
-    color: #e8b84b;
   }
 
   /* =========================================
@@ -1098,181 +998,14 @@ const vesselProducts = [
       flex: 0 0 100%; /* 1 card on mobile */
     }
     .filter-slider-wrapper {
-      padding: 20px 46px 12px;
+      padding: 16px 40px 12px;
     }
     .slider-nav-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
     }
     .slider-nav-btn.prev-btn { left: 4px; }
     .slider-nav-btn.next-btn { right: 4px; }
-  }
-
-  /* =========================================
-     SHEETS CAROUSEL (FOR VESSEL)
-     ========================================= */
-  .sheets-carousel-wrapper {
-    position: relative;
-    padding: 24px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at center, rgba(201, 146, 42, 0.03) 0%, transparent 70%);
-  }
-
-  .sheets-track-wrapper {
-    width: 100%;
-    max-width: 820px;
-    overflow: hidden;
-    position: relative;
-    border-radius: 8px;
-  }
-
-  .sheets-track {
-    display: flex;
-    width: 200%;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-  }
-
-  .sheet-item {
-    width: 50%;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    padding: 8px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .carousel-nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(18, 22, 32, 0.95);
-    border: 1px solid rgba(201, 146, 42, 0.5);
-    color: #e8b84b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    z-index: 5;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-  }
-
-  .carousel-nav-btn:hover {
-    background: #e8b84b;
-    color: #0b0e14;
-    transform: translateY(-50%) scale(1.08);
-  }
-
-  .prev-btn { left: 16px; }
-  .next-btn { right: 16px; }
-
-  .image-frame {
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(201, 146, 42, 0.25);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    cursor: zoom-in;
-    background: #ffffff;
-  }
-
-  .catalog-img {
-    display: block;
-    width: 100%;
-    max-width: 760px;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .zoom-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(12, 16, 23, 0.4);
-    opacity: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.25s ease;
-  }
-
-  .image-frame:hover .zoom-overlay {
-    opacity: 1;
-  }
-
-  .sheet-caption {
-    margin-top: 14px;
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.7);
-    text-align: center;
-    max-width: 680px;
-    line-height: 1.5;
-  }
-
-  .sheet-caption strong {
-    color: #e8b84b;
-  }
-
-  /* Bottom Bar */
-  .card-bottom-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 24px;
-    background: rgba(18, 22, 32, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .bottom-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .info-badge {
-    padding: 4px 10px;
-    background: rgba(201, 146, 42, 0.15);
-    border: 1px solid rgba(201, 146, 42, 0.5);
-    border-radius: 4px;
-    color: #f3cf7a;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-  }
-
-  .bottom-info p {
-    margin: 0;
-    font-size: 0.84rem;
-    color: rgba(255, 255, 255, 0.75);
-  }
-
-  .catalog-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 22px;
-    background: linear-gradient(135deg, #d4a034 0%, #b88628 100%);
-    border-radius: 8px;
-    color: #0b0e14;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    box-shadow: 0 4px 15px rgba(201, 146, 42, 0.35);
-    transition: all 0.25s ease;
-  }
-
-  .catalog-action-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(201, 146, 42, 0.5);
   }
 
   /* =========================================
@@ -1372,12 +1105,6 @@ const vesselProducts = [
   /* =========================================
      RESPONSIVE BREAKPOINTS
      ========================================= */
-  @media (max-width: 1024px) {
-    .filter-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   @media (max-width: 640px) {
     .category-switcher {
       display: flex;
@@ -1401,35 +1128,14 @@ const vesselProducts = [
       box-sizing: border-box;
     }
 
-    .filter-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
+    .card-top-bar {
+      padding: 14px 16px;
+      gap: 8px;
     }
 
-    .brand-filter-pills {
-      width: 100%;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      padding-bottom: 6px;
+    .card-badge {
+      font-size: 0.74rem;
     }
-
-    .filter-pill {
-      white-space: nowrap;
-    }
-
-    .card-top-bar,
-    .products-grid-container,
-    .card-bottom-bar {
-      padding: 16px;
-    }
-
-    .carousel-nav-btn {
-      width: 36px;
-      height: 36px;
-    }
-
-    .prev-btn { left: 8px; }
-    .next-btn { right: 8px; }
   }
   /* =========================================
      VESSEL DIRECT 4-CARD GRID
@@ -1462,19 +1168,6 @@ const vesselProducts = [
     max-width: 90%;
   }
 
-  .card-count-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    background: rgba(201, 146, 42, 0.12);
-    border: 1px solid rgba(201, 146, 42, 0.35);
-    border-radius: 9999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: #e8b84b;
-    letter-spacing: 0.04em;
-  }
-
   @media (max-width: 1024px) {
     .vessel-grid-wrapper {
       padding: 24px 28px 24px;
@@ -1487,11 +1180,14 @@ const vesselProducts = [
 
   @media (max-width: 640px) {
     .vessel-grid-wrapper {
-      padding: 20px 16px 20px;
+      padding: 16px 14px 20px;
     }
     .vessel-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .vessel-img-wrap {
+      padding: 10px;
     }
   }
 

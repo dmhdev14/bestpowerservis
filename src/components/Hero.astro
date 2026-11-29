@@ -246,15 +246,6 @@
     text-shadow: 0 0 20px rgba(232, 184, 75, 0.4);
   }
 
-  .hero-desc {
-    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-    line-height: 1.75;
-    color: rgba(255,255,255,0.82);
-    max-width: 620px;
-    margin: 0 auto 36px;
-    text-shadow: 0 2px 14px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.9);
-  }
-
   /* CTA Buttons */
   .hero-cta {
     display: flex;
@@ -271,9 +262,8 @@
 
   @media (max-width: 768px), (hover: none) and (pointer: coarse) {
     #hero {
-      min-height: 100svh;
-      min-height: -webkit-fill-available;
-      padding-top: calc(76px + env(safe-area-inset-top, 0px));
+      min-height: 88svh;
+      padding-top: calc(74px + env(safe-area-inset-top, 0px));
       padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: center;
@@ -312,21 +302,13 @@
     }
     .title-line-1,
     .title-line-2 {
-      font-size: clamp(2.6rem, 12vw, 3.8rem);
+      font-size: clamp(2.35rem, 11vw, 3.4rem);
       line-height: 0.95;
     }
     .hero-tagline {
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
       line-height: 1.45;
-      margin-bottom: 12px;
-    }
-    .hero-desc {
-      font-size: 0.84rem;
-      line-height: 1.6;
       margin-bottom: 22px;
-      max-width: 320px;
-      margin-left: auto;
-      margin-right: auto;
     }
     .hero-cta {
       flex-direction: column;
