@@ -1,0 +1,505 @@
+---
+// Component: GensetShowcaseGallery.astro
+// Industrial photography gallery for heavy-duty genset units and engineering workshop
+
+const gensetPhotos = [
+  {
+    id: 'genset-industrial',
+    image: '/projects/genset-industrial.webp',
+    alt: 'Unit genset industri kapasitas besar PT Best Power Servis',
+    title: 'Heavy-Duty Industrial Generator'
+  },
+  {
+    id: 'genset-komatsu',
+    image: '/projects/genset-komatsu.webp',
+    alt: 'Unit genset Komatsu EGS 1200 PT Best Power Servis',
+    title: 'Komatsu EGS 1200 Generator Unit'
+  },
+  {
+    id: 'genset-workshop',
+    image: '/projects/genset-workshop.webp',
+    alt: 'Fasilitas rekayasa dan workshop teknis PT Best Power Servis',
+    title: 'Engine Workshop & Technical Facility'
+  }
+];
+---
+
+<section class="genset-gallery-section anim-slide-up delay-2" id="dokumentasi-genset">
+  <!-- Section Header -->
+  <div class="gallery-header text-center">
+    <div class="chip-badge">
+      <span class="chip-dot"></span>
+      <span>DOKUMENTASI ARMADA &amp; WORKSHOP</span>
+    </div>
+    <h2 class="gallery-title">
+      UNIT GENERATOR &amp; <span class="gold-foil">FASILITAS REKAYASA</span>
+    </h2>
+    <p class="gallery-subtitle">
+      Dokumentasi kesiapan armada generator industri kapasitas tinggi serta fasilitas workshop teknis PT Best Power Servis.
+    </p>
+  </div>
+
+  <!-- 3-Column Pure Visual Photo Grid -->
+  <div class="gallery-grid">
+    {gensetPhotos.map((photo) => (
+      <div 
+        class="photo-card" 
+        data-full={photo.image} 
+        data-title={photo.title}
+        role="button"
+        tabindex="0"
+        title="Klik untuk memperbesar foto"
+      >
+        <!-- Precision Technical Corner Accents -->
+        <span class="card-crosshair top-left"></span>
+        <span class="card-crosshair top-right"></span>
+        <span class="card-crosshair bottom-left"></span>
+        <span class="card-crosshair bottom-right"></span>
+
+        <!-- Photo Frame -->
+        <div class="photo-frame">
+          <img
+            src={photo.image}
+            alt={photo.alt}
+            class="photo-img"
+            loading="lazy"
+            width="800"
+            height="550"
+          />
+          
+          <!-- Cinematic Hover Glass Overlay -->
+          <div class="photo-overlay">
+            <div class="zoom-action">
+              <span class="zoom-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </span>
+              <span class="zoom-text">Lihat Foto Penuh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="genset-lightbox" id="gensetLightbox" aria-hidden="true" role="dialog">
+    <div class="lightbox-backdrop" id="gensetLightboxBackdrop"></div>
+    <div class="lightbox-container">
+      <button type="button" class="lightbox-close" id="gensetLightboxClose" aria-label="Tutup Tampilan">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="lightbox-media">
+        <img src="" alt="Pratinjau Foto Genset" id="gensetLightboxImg" class="lightbox-img" />
+      </div>
+      <div class="lightbox-caption" id="gensetLightboxCaption"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initGensetGalleryLightbox() {
+    const cards = document.querySelectorAll<HTMLElement>('.photo-card');
+    const lightbox = document.getElementById('gensetLightbox');
+    const lightboxImg = document.getElementById('gensetLightboxImg') as HTMLImageElement;
+    const lightboxCaption = document.getElementById('gensetLightboxCaption');
+    const closeBtn = document.getElementById('gensetLightboxClose');
+    const backdrop = document.getElementById('gensetLightboxBackdrop');
+
+    if (!lightbox || !lightboxImg) return;
+
+    function openModal(src: string, captionText: string) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      if (lightboxCaption) lightboxCaption.textContent = captionText;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (!lightbox || !lightboxImg) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const fullSrc = card.getAttribute('data-full') || '';
+        const title = card.getAttribute('data-title') || '';
+        if (fullSrc) openModal(fullSrc, title);
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const fullSrc = card.getAttribute('data-full') || '';
+          const title = card.getAttribute('data-title') || '';
+          if (fullSrc) openModal(fullSrc, title);
+        }
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeModal();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGensetGalleryLightbox);
+  } else {
+    initGensetGalleryLightbox();
+  }
+</script>
+
+<style>
+  /* =========================================
+     GENSET DOCUMENTATION GALLERY SECTION
+     ========================================= */
+  .genset-gallery-section {
+    position: relative;
+    margin: 48px 0 20px;
+    padding: 0;
+  }
+
+  /* Header */
+  .gallery-header {
+    max-width: 860px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+
+  .chip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(201, 146, 42, 0.08);
+    border: 1px solid rgba(201, 146, 42, 0.3);
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #e8b84b;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e8b84b;
+    box-shadow: 0 0 8px rgba(201, 146, 42, 0.8);
+  }
+
+  .gallery-title {
+    font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+
+  .gold-foil {
+    background: linear-gradient(135deg, #d4a034 0%, #f3cf7a 50%, #b88628 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gallery-subtitle {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 680px;
+  }
+
+  /* =========================================
+     3-COLUMN PHOTO GRID (PURE VISUAL)
+     ========================================= */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .photo-card {
+    position: relative;
+    background: #0d1117;
+    border: 1px solid rgba(201, 146, 42, 0.24);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 14px 35px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .photo-card:hover,
+  .photo-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(201, 146, 42, 0.65);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.75),
+      0 0 30px rgba(201, 146, 42, 0.18),
+      inset 0 1px 0 rgba(201, 146, 42, 0.3);
+    outline: none;
+  }
+
+  /* Technical Corner Marks */
+  .card-crosshair {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 5;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card-crosshair.top-left {
+    top: 0; left: 0;
+    border-top: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.top-right {
+    top: 0; right: 0;
+    border-top: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-left {
+    bottom: 0; left: 0;
+    border-bottom: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-right {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+
+  .photo-card:hover .card-crosshair.top-left {
+    transform: translate(2px, 2px);
+  }
+  .photo-card:hover .card-crosshair.top-right {
+    transform: translate(-2px, 2px);
+  }
+  .photo-card:hover .card-crosshair.bottom-left {
+    transform: translate(2px, -2px);
+  }
+  .photo-card:hover .card-crosshair.bottom-right {
+    transform: translate(-2px, -2px);
+  }
+
+  /* Photo Frame & Image */
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    background: #080b0f;
+  }
+
+  .photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    filter: brightness(0.96) contrast(1.02);
+  }
+
+  .photo-card:hover .photo-img {
+    transform: scale(1.06);
+    filter: brightness(1.02) contrast(1.05);
+  }
+
+  /* Cinematic Hover Glass Overlay */
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(12, 16, 23, 0.3) 0%, rgba(5, 7, 10, 0.75) 100%);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.35s ease;
+    backdrop-filter: blur(2px);
+  }
+
+  .photo-card:hover .photo-overlay,
+  .photo-card:focus-visible .photo-overlay {
+    opacity: 1;
+  }
+
+  .zoom-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: rgba(12, 16, 23, 0.85);
+    border: 1px solid rgba(201, 146, 42, 0.7);
+    border-radius: 9999px;
+    color: #f3cf7a;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.6),
+      0 0 20px rgba(201, 146, 42, 0.25);
+    backdrop-filter: blur(8px);
+    transform: translateY(6px);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .photo-card:hover .zoom-action {
+    transform: translateY(0);
+  }
+
+  .zoom-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(201, 146, 42, 0.15);
+    color: #e8b84b;
+  }
+
+  /* =========================================
+     FULLSCREEN LIGHTBOX MODAL
+     ========================================= */
+  .genset-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .genset-lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 7, 10, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .lightbox-container {
+    position: relative;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0f131a;
+    border: 1px solid rgba(201, 146, 42, 0.6);
+    color: #e8b84b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+    z-index: 10;
+  }
+
+  .lightbox-close:hover {
+    background: #e8b84b;
+    color: #0b0e14;
+    transform: scale(1.08);
+  }
+
+  .lightbox-media {
+    max-width: 100%;
+    max-height: 82vh;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(201, 146, 42, 0.35);
+    background: #000000;
+  }
+
+  .lightbox-img {
+    display: block;
+    max-height: 82vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .lightbox-caption {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e8b84b;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  /* =========================================
+     RESPONSIVE BREAKPOINTS
+     ========================================= */
+  @media (max-width: 960px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .photo-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .zoom-action {
+      padding: 8px 16px;
+      font-size: 0.78rem;
+    }
+  }
+</style>

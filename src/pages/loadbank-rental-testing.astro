@@ -1,5 +1,6 @@
 ---
 import SolutionPageTemplate from '../components/SolutionPageTemplate.astro';
+import GensetShowcaseGallery from '../components/GensetShowcaseGallery.astro';
 
 const capabilities = [
   {
@@ -29,11 +30,13 @@ const capabilities = [
   narrativeLead="menyediakan layanan rental Loadbank untuk mendukung pengujian, commissioning, dan verifikasi performa sistem kelistrikan pada fasilitas data center, industri, dan infrastruktur kritikal."
   narrativeCol1="Kami memahami pentingnya pengujian sistem UPS dan generator untuk memastikan kesiapan peralatan sebelum digunakan dalam operasional sebenarnya."
   narrativeCol2="Dengan dukungan peralatan Loadbank dan tenaga teknis profesional, BPS siap membantu kebutuhan pengujian sesuai kapasitas, konfigurasi, dan persyaratan teknis proyek."
-  image="/projects/loadbank.webp"
-  imageAlt="Teknisi PT Best Power Servis melakukan pengujian loadbank di lokasi industri"
+  image="/projects/genset-canopy.webp"
+  imageAlt="Unit Genset Canopy Silent PT Best Power Servis"
   showcaseTag="KAPABILITAS PENGUJIAN"
   showcaseHeading="STANDAR REKAYASA & KESELAMATAN TINGGI"
   showcaseDesc="Setiap pekerjaan pengujian beban dijalankan dengan SOP ketat berorientasi K3, instrumen telemetri digital terkalibrasi, serta kabel daya berspesifikasi industri untuk memastikan keandalan tanpa kompromi."
   capabilities={capabilities}
-/>
+>
+  <GensetShowcaseGallery />
+</SolutionPageTemplate>
 

@@ -1,6 +1,108 @@
 ---
 // Component: FiltrationProductSlider.astro
 // Industrial interactive product slide viewer for Replacement Filter & Fuel Filtration Vessel
+
+const filterProducts = [
+  {
+    id: 'wiremesh',
+    category: 'wiremesh',
+    brand: 'MR FILTER',
+    title: 'Wiremesh Media Filter (Washable)',
+    image: '/images/filters/filter-wiremesh.webp',
+    badge: 'Washable Media',
+    desc: 'Elemen filter kawat baja tahan karat (stainless steel) yang dapat dicuci berulang kali untuk penyaringan awal partikel kasar.',
+    specs: 'OD 4"–6" • Tinggi s/d 1000mm • Reusable SS304/SS316',
+    compatiblePn: 'MRF-WM4010-CM, MRF-WM1810-CM, MRF-WMH1510TB-CM, MRF-WM41810-TB, MRF-WM0910-CM'
+  },
+  {
+    id: 'parker-coalescer',
+    category: 'parker',
+    brand: 'Parker & Velcon',
+    title: 'Coalescer & Separator Element',
+    image: '/images/filters/filter-parker-coalescer.webp',
+    badge: 'Water & Particulate',
+    desc: 'Elemen koaleser dua tahap untuk memisahkan kandungan air terlarut dan emulsi mikro pada solar dan biosolar B35/B40.',
+    specs: 'Efisiensi s/d 99.9% • Stage 1 & 2 Coalescing',
+    compatiblePn: 'DI-63800TB, DI-644018TB, DFO-644PLF10, HOOP-64410, HXP-44405, DED664PLTB'
+  },
+  {
+    id: 'parker-lp2',
+    category: 'parker',
+    brand: 'Parker & Velcon',
+    title: 'LP2 & FBO Housing Filter',
+    image: '/images/filters/filter-parker-lp2.webp',
+    badge: 'Dispensing Filter',
+    desc: 'Elemen bejana filtrasi untuk unit FBO dan LP2, biasa digunakan pada terminal bahan bakar dan pompa transfer tangki.',
+    specs: 'Direct Replacement • Flowrate Optimal',
+    compatiblePn: '940915Q, 937399Q, 60554 (FBO-14 / FBO-10)'
+  },
+  {
+    id: 'cimtek',
+    category: 'cimtek',
+    brand: 'Cimtek Filter',
+    title: 'Viking & Centurion Fuel Filter',
+    image: '/images/filters/filter-cimtek.webp',
+    badge: 'Spin-On & Element',
+    desc: 'Elemen filtrasi khusus rumah filter Viking dan Centurion untuk stasiun pengisian diesel dan generator genset.',
+    specs: 'Particulate & Water Absorb • High Dirt Capacity',
+    compatiblePn: '30037, 30034, 30213, 30202, 30064, 30030, 30065'
+  },
+  {
+    id: 'hydac',
+    category: 'hydac',
+    brand: 'Hydac',
+    title: 'Precision Hydraulic & Fuel Filter',
+    image: '/images/filters/filter-hydac.webp',
+    badge: '10 Micron Rating',
+    desc: 'Elemen penyaring berdensitas tinggi untuk proteksi sirkuit tekanan dan sistem injeksi bahan bakar berstandar presisi.',
+    specs: 'Tingkat Mikron: 10 µm • High Collapse Rating',
+    compatiblePn: '4032047, 1300R010BN4HC/-V-CN25, 2.0620G40A000P'
+  },
+  {
+    id: 'rexroth',
+    category: 'hydac',
+    brand: 'Bosch Rexroth',
+    title: 'High-Pressure Oil & Fuel Element',
+    image: '/images/filters/filter-rexroth.webp',
+    badge: 'High Pressure Rating',
+    desc: 'Media filter serat mikro sintetis untuk menyaring partikel mikroskopis pada sirkuit hidrolik dan aliran solar mesin berat.',
+    specs: 'Beta Ratio >= 200 • Media Fiberglass Pleated',
+    compatiblePn: '2.0045H10XL, 1.0060H10XL, 2.0620G Series'
+  },
+  {
+    id: 'pall',
+    category: 'pall',
+    brand: 'Pall Corporation',
+    title: 'High-Flow Industrial Element',
+    image: '/images/filters/filter-pall.webp',
+    badge: 'High Flowrate',
+    desc: 'Elemen berdiameter besar dengan konstruksi lipatan ultipleat untuk laju alir tinggi hingga ribuan liter per menit.',
+    specs: 'Large Core Diameter • Ergonomic Handle',
+    compatiblePn: 'HFU660GF100H, HFU620GF100H, Ultipleat Industrial'
+  },
+  {
+    id: 'rotcl',
+    category: 'pall',
+    brand: 'Rotcl Filter',
+    title: 'Rotary Fuel Purification Element',
+    image: '/images/filters/filter-rotcl.webp',
+    badge: 'Centrifugal Separator',
+    desc: 'Filter separasi kontinyu untuk sistem sentrifugal dan vessel purifikasi solar pada industri perkapalan dan pembangkit.',
+    specs: 'Continuous Flow • Sediment & Dirt Trap',
+    compatiblePn: 'ROT-400, CL 090, Rotary Fuel Series'
+  },
+  {
+    id: 'custom',
+    category: 'custom',
+    brand: 'Custom Solution',
+    title: 'Custom Engineered Element',
+    image: '/images/filters/filter-custom.webp',
+    badge: 'Custom Order',
+    desc: 'Elemen filter custom yang dirancang dan diproduksi khusus menyesuaikan dimensi fisik, media, serta flange housing mesin klien.',
+    specs: 'Dimensi Custom • Media Wiremesh / Paper / Glass',
+    compatiblePn: 'Kustomisasi Khusus PT Best Power Servis'
+  }
+];
 ---
 
 <section class="filtration-catalog-section anim-slide-up" id="katalog-produk">
@@ -12,7 +114,7 @@
         KATALOG SPESIFIKASI PRODUK
       </span>
       <p class="prompt-text">
-        Pilih kategori di bawah untuk beralih slide antara elemen filter pengganti dan bejana filtrasi:
+        Pilih kategori di bawah untuk beralih antara elemen filter pengganti dan bejana filtrasi:
       </p>
     </div>
 
@@ -36,7 +138,7 @@
           </svg>
         </span>
         <span class="tab-text">REPLACEMENT FILTER</span>
-        <span class="tab-count">2 Halaman</span>
+        <span class="tab-count">9 Varian Elemen</span>
       </button>
 
       <button
@@ -67,7 +169,7 @@
     <div class="catalog-track" id="catalogTrack">
 
       <!-- ========================================================
-           SLIDE 1: REPLACEMENT FILTER
+           SLIDE 1: REPLACEMENT FILTER (MODERN PRODUCT GRID)
            ======================================================== -->
       <div
         class="catalog-slide"
@@ -80,109 +182,96 @@
           <div class="card-top-bar">
             <div class="card-badge">
               <span class="badge-dot"></span>
-              <strong>REPLACEMENT FILTER ELEMENT</strong>
+              <strong>KATALOG REPLACEMENT FILTER ELEMEN</strong>
             </div>
 
-            <!-- Sub-tabs for Sheet 1 & 2 -->
-            <div class="sheet-subtabs" data-category="replacement">
-              <button type="button" class="subtab-btn active" data-sheet="0">
-                <span>01. Wiremesh &amp; Parker/Velcon</span>
-              </button>
-              <button type="button" class="subtab-btn" data-sheet="1">
-                <span>02. Hydac, Rexroth &amp; Pall</span>
-              </button>
-            </div>
-
-            <div class="sheet-counter">
-              <span class="current-sheet-replacement">1</span> / 2
+            <!-- Brand Filter Tabs -->
+            <div class="brand-filter-pills" id="brandFilterPills">
+              <button type="button" class="filter-pill active" data-filter="all">Semua (9)</button>
+              <button type="button" class="filter-pill" data-filter="wiremesh">Wiremesh</button>
+              <button type="button" class="filter-pill" data-filter="parker">Parker &amp; Velcon</button>
+              <button type="button" class="filter-pill" data-filter="cimtek">Cimtek</button>
+              <button type="button" class="filter-pill" data-filter="hydac">Hydac &amp; Rexroth</button>
+              <button type="button" class="filter-pill" data-filter="pall">Pall</button>
+              <button type="button" class="filter-pill" data-filter="custom">Custom</button>
             </div>
           </div>
 
-          <!-- Sub-Slide Carousel Container -->
-          <div class="sheets-carousel-wrapper">
-            <button
-              type="button"
-              class="carousel-nav-btn prev-btn"
-              data-dir="prev"
-              data-category="replacement"
-              aria-label="Katalog Sebelumnya"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
+          <!-- Product Grid Container (9 Clean Transparent Items) -->
+          <div class="products-grid-container">
+            <div class="filter-grid" id="filterProductGrid">
+              {filterProducts.map((p) => (
+                <article class="filter-card" data-category={p.category}>
+                  <span class="card-crosshair top-left"></span>
+                  <span class="card-crosshair top-right"></span>
+                  <span class="card-crosshair bottom-left"></span>
+                  <span class="card-crosshair bottom-right"></span>
 
-            <div class="sheets-track-wrapper">
-              <div class="sheets-track" id="track-replacement">
-                <!-- Sheet 1 -->
-                <div class="sheet-item active">
-                  <div class="image-frame" data-full="/projects/replacement-filter-1.webp" title="Klik untuk memperbesar">
+                  <!-- Image Container with Click to Zoom -->
+                  <div
+                    class="filter-img-wrap"
+                    data-full={p.image}
+                    data-title={p.title}
+                    data-brand={p.brand}
+                    data-pn={p.compatiblePn}
+                    role="button"
+                    tabindex="0"
+                    title="Klik untuk memperbesar gambar"
+                  >
+                    <div class="img-spotlight"></div>
                     <img
-                      src="/projects/replacement-filter-1.webp"
-                      alt="Katalog Replacement Filter Elemen Wiremesh Media dan Parker Velcon PT Best Power Servis"
-                      class="catalog-img"
+                      src={p.image}
+                      alt={`${p.title} — ${p.brand}`}
+                      class="filter-img"
                       loading="lazy"
-                      width="1080"
-                      height="1438"
+                      width="400"
+                      height="400"
                     />
-                    <div class="zoom-overlay">
+                    <div class="img-hover-overlay">
                       <span class="zoom-pill">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                           <circle cx="11" cy="11" r="8"></circle>
                           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                           <line x1="11" y1="8" x2="11" y2="14"></line>
                           <line x1="8" y1="11" x2="14" y2="11"></line>
                         </svg>
-                        Klik untuk Memperbesar
+                        <span>Perbesar</span>
                       </span>
                     </div>
+                    <span class="product-badge">{p.badge}</span>
                   </div>
-                  <div class="sheet-caption">
-                    <strong>Halaman 1:</strong> Wiremesh Media (Washable), Cimtek Filter (Viking &amp; Centurion Housing), Parker &amp; Velcon Filter (Particulate, Coalescer, Separator).
-                  </div>
-                </div>
 
-                <!-- Sheet 2 -->
-                <div class="sheet-item">
-                  <div class="image-frame" data-full="/projects/replacement-filter-2.webp" title="Klik untuk memperbesar">
-                    <img
-                      src="/projects/replacement-filter-2.webp"
-                      alt="Katalog Replacement Filter Hydac Rexroth Pall Rotcl Custom PT Best Power Servis"
-                      class="catalog-img"
-                      loading="lazy"
-                      width="1080"
-                      height="1427"
-                    />
-                    <div class="zoom-overlay">
-                      <span class="zoom-pill">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <circle cx="11" cy="11" r="8"></circle>
-                          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                          <line x1="11" y1="8" x2="11" y2="14"></line>
-                          <line x1="8" y1="11" x2="14" y2="11"></line>
-                        </svg>
-                        Klik untuk Memperbesar
-                      </span>
+                  <!-- Product Info -->
+                  <div class="filter-card-info">
+                    <span class="filter-brand-tag">{p.brand}</span>
+                    <h3 class="filter-title">{p.title}</h3>
+                    <p class="filter-desc">{p.desc}</p>
+
+                    <div class="filter-spec-box">
+                      <div class="spec-label">Spesifikasi &amp; Dimensi:</div>
+                      <div class="spec-value">{p.specs}</div>
                     </div>
+
+                    <div class="filter-pn-box">
+                      <div class="pn-label">Contoh Part Number:</div>
+                      <div class="pn-value">{p.compatiblePn}</div>
+                    </div>
+
+                    <a
+                      href={`https://wa.me/628111464967?text=Halo%20PT%20Best%20Power%20Servis,%20saya%20ingin%20tanya%20spesifikasi%20dan%20harga%20${encodeURIComponent(p.title)}%20(${encodeURIComponent(p.brand)}).`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="filter-card-cta"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                      </svg>
+                      <span>Tanya Part Number via WA</span>
+                    </a>
                   </div>
-                  <div class="sheet-caption">
-                    <strong>Halaman 2:</strong> Hydac Filter, Rexroth Filter, Pall Filter (HFU660GF/HFU620GF), Rotcl Filter, dan Custom Filter (Fuel &amp; Oil Filter).
-                  </div>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
-
-            <button
-              type="button"
-              class="carousel-nav-btn next-btn"
-              data-dir="next"
-              data-category="replacement"
-              aria-label="Katalog Selanjutnya"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
           </div>
 
           <!-- Bottom Action Dock -->
@@ -364,7 +453,7 @@
       <div class="lightbox-img-wrap">
         <img src="" alt="Katalog Perbesar" id="lightboxImg" class="lightbox-img" />
       </div>
-      <div class="lightbox-hint">Gunakan scroll atau pinch untuk zoom. Klik di luar gambar untuk menutup.</div>
+      <div class="lightbox-caption-text" id="lightboxCaptionText"></div>
     </div>
   </div>
 </section>
@@ -376,12 +465,13 @@
     const catalogTrack = document.getElementById('catalogTrack');
     const lightbox = document.getElementById('catalogLightbox');
     const lightboxImg = document.getElementById('lightboxImg') as HTMLImageElement;
+    const lightboxCaption = document.getElementById('lightboxCaptionText');
     const lightboxClose = document.getElementById('lightboxClose');
     const lightboxBackdrop = document.getElementById('lightboxBackdrop');
 
     if (!catalogTrack || !switcherTabs.length) return;
 
-    // 1. Main Category Slider Switcher
+    // 1. Main Category Slider Switcher (Replacement vs Vessel)
     function setCategory(index: number) {
       switcherTabs.forEach((tab, i) => {
         const isActive = i === index;
@@ -401,78 +491,96 @@
       });
     });
 
-    // 2. Sub-sheets Carousel (within Replacement and Vessel)
-    const categories = ['replacement', 'vessel'];
+    // 2. Brand Filter Pills inside Replacement Filter
+    const filterPills = document.querySelectorAll<HTMLButtonElement>('.brand-filter-pills .filter-pill');
+    const filterCards = document.querySelectorAll<HTMLElement>('.filter-card');
 
-    categories.forEach((cat) => {
-      const track = document.getElementById(`track-${cat}`);
-      const subtabs = document.querySelectorAll<HTMLButtonElement>(`.sheet-subtabs[data-category="${cat}"] .subtab-btn`);
-      const counter = document.querySelector<HTMLElement>(`.current-sheet-${cat}`);
-      const navBtns = document.querySelectorAll<HTMLButtonElement>(`.carousel-nav-btn[data-category="${cat}"]`);
-      let currentSheet = 0;
-      const totalSheets = 2;
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-filter') || 'all';
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
 
-      function updateSheet(sheetIdx: number) {
-        currentSheet = (sheetIdx + totalSheets) % totalSheets;
-
-        if (track) {
-          track.style.transform = `translateX(-${currentSheet * 50}%)`;
-        }
-
-        subtabs.forEach((st, idx) => {
-          st.classList.toggle('active', idx === currentSheet);
-        });
-
-        if (counter) {
-          counter.textContent = (currentSheet + 1).toString();
-        }
-      }
-
-      subtabs.forEach((st) => {
-        st.addEventListener('click', () => {
-          const sheet = parseInt(st.getAttribute('data-sheet') || '0', 10);
-          updateSheet(sheet);
-        });
-      });
-
-      navBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const dir = btn.getAttribute('data-dir');
-          if (dir === 'prev') {
-            updateSheet(currentSheet - 1);
+        filterCards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          if (target === 'all' || cat === target) {
+            card.style.display = 'flex';
           } else {
-            updateSheet(currentSheet + 1);
+            card.style.display = 'none';
           }
         });
       });
-
-      // Touch swipe support for sheets
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      track?.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      track?.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 45) {
-          if (diff > 0) {
-            updateSheet(currentSheet + 1);
-          } else {
-            updateSheet(currentSheet - 1);
-          }
-        }
-      }, { passive: true });
     });
 
-    // 3. Lightbox Modal
-    const imageFrames = document.querySelectorAll<HTMLElement>('.image-frame');
+    // 3. Sub-sheets Carousel for Vessel only
+    const track = document.getElementById('track-vessel');
+    const subtabs = document.querySelectorAll<HTMLButtonElement>('.sheet-subtabs[data-category="vessel"] .subtab-btn');
+    const counter = document.querySelector<HTMLElement>('.current-sheet-vessel');
+    const navBtns = document.querySelectorAll<HTMLButtonElement>('.carousel-nav-btn[data-category="vessel"]');
+    let currentSheet = 0;
+    const totalSheets = 2;
 
-    function openLightbox(src: string) {
+    function updateVesselSheet(sheetIdx: number) {
+      currentSheet = (sheetIdx + totalSheets) % totalSheets;
+
+      if (track) {
+        track.style.transform = `translateX(-${currentSheet * 50}%)`;
+      }
+
+      subtabs.forEach((st, idx) => {
+        st.classList.toggle('active', idx === currentSheet);
+      });
+
+      if (counter) {
+        counter.textContent = (currentSheet + 1).toString();
+      }
+    }
+
+    subtabs.forEach((st) => {
+      st.addEventListener('click', () => {
+        const sheet = parseInt(st.getAttribute('data-sheet') || '0', 10);
+        updateVesselSheet(sheet);
+      });
+    });
+
+    navBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = btn.getAttribute('data-dir');
+        if (dir === 'prev') {
+          updateVesselSheet(currentSheet - 1);
+        } else {
+          updateVesselSheet(currentSheet + 1);
+        }
+      });
+    });
+
+    // Touch swipe support for Vessel sheets
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track?.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) {
+          updateVesselSheet(currentSheet + 1);
+        } else {
+          updateVesselSheet(currentSheet - 1);
+        }
+      }
+    }, { passive: true });
+
+    // 4. Lightbox Modal (for both product grid and vessel sheets)
+    function openLightbox(src: string, caption = '') {
       if (!lightbox || !lightboxImg) return;
       lightboxImg.src = src;
+      if (lightboxCaption) {
+        lightboxCaption.textContent = caption;
+      }
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -486,10 +594,32 @@
       lightboxImg.src = '';
     }
 
+    // Product cards click to zoom
+    const filterImgWraps = document.querySelectorAll<HTMLElement>('.filter-img-wrap');
+    filterImgWraps.forEach((wrap) => {
+      wrap.addEventListener('click', () => {
+        const fullSrc = wrap.getAttribute('data-full');
+        const title = wrap.getAttribute('data-title') || '';
+        const brand = wrap.getAttribute('data-brand') || '';
+        if (fullSrc) openLightbox(fullSrc, `${title} — ${brand}`);
+      });
+      wrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const fullSrc = wrap.getAttribute('data-full');
+          const title = wrap.getAttribute('data-title') || '';
+          const brand = wrap.getAttribute('data-brand') || '';
+          if (fullSrc) openLightbox(fullSrc, `${title} — ${brand}`);
+        }
+      });
+    });
+
+    // Vessel image frames click to zoom
+    const imageFrames = document.querySelectorAll<HTMLElement>('.image-frame');
     imageFrames.forEach((frame) => {
       frame.addEventListener('click', () => {
         const fullSrc = frame.getAttribute('data-full');
-        if (fullSrc) openLightbox(fullSrc);
+        if (fullSrc) openLightbox(fullSrc, 'Katalog Bejana Filtrasi PT Best Power Servis');
       });
     });
 
@@ -661,6 +791,7 @@
     width: 200%;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
+    align-items: flex-start;
   }
 
   .catalog-slide {
@@ -713,7 +844,40 @@
     border-radius: 50%;
   }
 
-  /* Subtabs (Halaman 01 / 02) */
+  /* Brand Filter Pills */
+  .brand-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .filter-pill:hover {
+    color: #ffffff;
+    border-color: rgba(201, 146, 42, 0.4);
+    background: rgba(201, 146, 42, 0.08);
+  }
+
+  .filter-pill.active {
+    background: rgba(201, 146, 42, 0.2);
+    color: #f3cf7a;
+    border-color: rgba(201, 146, 42, 0.6);
+    box-shadow: 0 0 12px rgba(201, 146, 42, 0.2);
+  }
+
+  /* Subtabs (for Vessel) */
   .sheet-subtabs {
     display: inline-flex;
     align-items: center;
@@ -759,7 +923,248 @@
   }
 
   /* =========================================
-     SHEETS CAROUSEL
+     PRODUCTS GRID CONTAINER (9 CLEAN CARDS)
+     ========================================= */
+  .products-grid-container {
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(201, 146, 42, 0.03) 0%, transparent 70%);
+  }
+
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .filter-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(20, 26, 38, 0.95) 0%, rgba(11, 15, 22, 0.98) 100%);
+    border: 1px solid rgba(201, 146, 42, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+  }
+
+  .filter-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(201, 146, 42, 0.6);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.7),
+      0 0 25px rgba(201, 146, 42, 0.14);
+  }
+
+  /* Technical Corner Marks */
+  .card-crosshair {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .card-crosshair.top-left {
+    top: 0; left: 0;
+    border-top: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.top-right {
+    top: 0; right: 0;
+    border-top: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-left {
+    bottom: 0; left: 0;
+    border-bottom: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-right {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+
+  /* Image Wrap */
+  .filter-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080b10;
+    cursor: zoom-in;
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .img-spotlight {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(201, 146, 42, 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .filter-img {
+    max-height: 180px;
+    max-width: 85%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+  }
+
+  .filter-card:hover .filter-img {
+    transform: scale(1.08) translateY(-4px);
+    filter: drop-shadow(0 15px 25px rgba(201, 146, 42, 0.25));
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 9px;
+    background: rgba(12, 16, 23, 0.85);
+    border: 1px solid rgba(201, 146, 42, 0.4);
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #e8b84b;
+    letter-spacing: 0.05em;
+    z-index: 3;
+    text-transform: uppercase;
+  }
+
+  .img-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 16, 23, 0.65);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease;
+    z-index: 3;
+    backdrop-filter: blur(2px);
+  }
+
+  .filter-img-wrap:hover .img-hover-overlay {
+    opacity: 1;
+  }
+
+  .zoom-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(18, 22, 32, 0.9);
+    border: 1px solid rgba(201, 146, 42, 0.7);
+    border-radius: 9999px;
+    color: #f3cf7a;
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Card Info */
+  .filter-card-info {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .filter-brand-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #e8b84b;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .filter-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+
+  .filter-desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.68);
+    margin: 0 0 14px;
+    flex-grow: 1;
+  }
+
+  .filter-spec-box,
+  .filter-pn-box {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 0.74rem;
+  }
+
+  .spec-label,
+  .pn-label {
+    font-weight: 700;
+    color: #e8b84b;
+    margin-bottom: 3px;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .spec-value {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .pn-value {
+    color: rgba(255, 255, 255, 0.7);
+    font-family: monospace;
+    font-size: 0.72rem;
+    word-break: break-all;
+  }
+
+  .filter-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: rgba(201, 146, 42, 0.12);
+    border: 1px solid rgba(201, 146, 42, 0.45);
+    border-radius: 6px;
+    color: #f3cf7a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: all 0.25s ease;
+  }
+
+  .filter-card-cta:hover {
+    background: #e8b84b;
+    color: #0b0e14;
+    border-color: #e8b84b;
+    box-shadow: 0 4px 15px rgba(201, 146, 42, 0.3);
+  }
+
+  /* =========================================
+     SHEETS CAROUSEL (FOR VESSEL)
      ========================================= */
   .sheets-carousel-wrapper {
     position: relative;
@@ -802,70 +1207,49 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(18, 22, 32, 0.85);
-    border: 1px solid rgba(201, 146, 42, 0.35);
+    background: rgba(18, 22, 32, 0.95);
+    border: 1px solid rgba(201, 146, 42, 0.5);
     color: #e8b84b;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 10;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
   }
 
   .carousel-nav-btn:hover {
     background: #e8b84b;
     color: #0b0e14;
-    border-color: #e8b84b;
-    box-shadow: 0 0 16px rgba(201, 146, 42, 0.6);
+    transform: translateY(-50%) scale(1.08);
   }
 
-  .prev-btn {
-    left: 16px;
-  }
+  .prev-btn { left: 16px; }
+  .next-btn { right: 16px; }
 
-  .next-btn {
-    right: 16px;
-  }
-
-  /* Catalog Image Frame */
   .image-frame {
     position: relative;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow:
-      0 12px 35px rgba(0, 0, 0, 0.65),
-      0 0 0 1px rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 146, 42, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
     cursor: zoom-in;
     background: #ffffff;
-    max-width: 100%;
-    display: flex;
-    justify-content: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .image-frame:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.75),
-      0 0 0 1px rgba(201, 146, 42, 0.5),
-      0 0 25px rgba(201, 146, 42, 0.2);
   }
 
   .catalog-img {
     display: block;
     width: 100%;
+    max-width: 760px;
     height: auto;
-    max-height: 720px;
     object-fit: contain;
-    background: #ffffff;
   }
 
   .zoom-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(11, 14, 20, 0.4);
+    background: rgba(12, 16, 23, 0.4);
     opacity: 0;
     display: flex;
     align-items: center;
@@ -875,21 +1259,6 @@
 
   .image-frame:hover .zoom-overlay {
     opacity: 1;
-  }
-
-  .zoom-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(11, 14, 20, 0.9);
-    border: 1px solid rgba(201, 146, 42, 0.6);
-    color: #e8b84b;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-    letter-spacing: 0.04em;
   }
 
   .sheet-caption {
@@ -910,7 +1279,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 24px;
+    padding: 18px 24px;
     background: rgba(18, 22, 32, 0.95);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     flex-wrap: wrap;
@@ -921,52 +1290,48 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    flex: 1;
-    min-width: 260px;
   }
 
   .info-badge {
     padding: 4px 10px;
-    background: rgba(201, 146, 42, 0.12);
-    border: 1px solid rgba(201, 146, 42, 0.4);
+    background: rgba(201, 146, 42, 0.15);
+    border: 1px solid rgba(201, 146, 42, 0.5);
     border-radius: 4px;
-    color: #e8b84b;
+    color: #f3cf7a;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.06em;
-    white-space: nowrap;
   }
 
   .bottom-info p {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.65);
     margin: 0;
-    line-height: 1.4;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.75);
   }
 
   .catalog-action-btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #c9922a 0%, #e8b84b 100%);
+    gap: 8px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #d4a034 0%, #b88628 100%);
+    border-radius: 8px;
     color: #0b0e14;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 700;
-    border-radius: 6px;
+    letter-spacing: 0.04em;
     text-decoration: none;
+    box-shadow: 0 4px 15px rgba(201, 146, 42, 0.35);
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(201, 146, 42, 0.3);
   }
 
   .catalog-action-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(201, 146, 42, 0.5);
-    color: #000000;
+    box-shadow: 0 6px 22px rgba(201, 146, 42, 0.5);
   }
 
   /* =========================================
-     FULLSCREEN LIGHTBOX MODAL
+     LIGHTBOX MODAL
      ========================================= */
   .catalog-lightbox {
     position: fixed;
@@ -989,14 +1354,14 @@
   .lightbox-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(5, 7, 10, 0.92);
-    backdrop-filter: blur(8px);
+    background: rgba(5, 7, 10, 0.94);
+    backdrop-filter: blur(10px);
   }
 
   .lightbox-content {
     position: relative;
-    max-width: 95vw;
-    max-height: 92vh;
+    max-width: 90vw;
+    max-height: 90vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1005,19 +1370,20 @@
 
   .lightbox-close {
     position: absolute;
-    top: -16px;
-    right: -16px;
+    top: -18px;
+    right: -18px;
     width: 42px;
     height: 42px;
     border-radius: 50%;
     background: #0f131a;
-    border: 1px solid rgba(201, 146, 42, 0.5);
+    border: 1px solid rgba(201, 146, 42, 0.6);
     color: #e8b84b;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: all 0.25s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
     z-index: 10;
   }
 
@@ -1029,64 +1395,65 @@
 
   .lightbox-img-wrap {
     max-width: 100%;
-    max-height: 84vh;
-    overflow: auto;
-    border-radius: 8px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #ffffff;
+    max-height: 80vh;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(201, 146, 42, 0.35);
+    background: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
   }
 
   .lightbox-img {
     display: block;
-    max-height: 84vh;
+    max-height: 74vh;
     width: auto;
     max-width: 100%;
     object-fit: contain;
   }
 
-  .lightbox-hint {
-    margin-top: 12px;
-    font-size: 0.76rem;
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.04em;
+  .lightbox-caption-text {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e8b84b;
+    letter-spacing: 0.05em;
+    text-align: center;
   }
 
   /* =========================================
      RESPONSIVE BREAKPOINTS
      ========================================= */
-  @media (max-width: 768px) {
-    .category-switcher {
+  @media (max-width: 1024px) {
+    .filter-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .filter-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .brand-filter-pills {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 6px;
     }
 
-    .switcher-tab {
-      width: 100%;
-      justify-content: center;
-      padding: 10px 14px;
-      font-size: 0.8rem;
+    .filter-pill {
+      white-space: nowrap;
     }
 
-    .card-top-bar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .sheet-subtabs {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .subtab-btn {
-      flex: 1;
-      text-align: center;
-      padding: 6px 8px;
-      font-size: 0.72rem;
+    .card-top-bar,
+    .products-grid-container,
+    .card-bottom-bar {
+      padding: 16px;
     }
 
     .carousel-nav-btn {
@@ -1094,21 +1461,7 @@
       height: 36px;
     }
 
-    .prev-btn {
-      left: 6px;
-    }
-
-    .next-btn {
-      right: 6px;
-    }
-
-    .card-bottom-bar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .catalog-action-btn {
-      justify-content: center;
-    }
+    .prev-btn { left: 8px; }
+    .next-btn { right: 8px; }
   }
 </style>
