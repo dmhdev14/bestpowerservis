@@ -21,9 +21,11 @@ export interface Props {
   titleMain: string;
   titleHighlight: string;
   tagline?: string;
-  narrativeLead: string;
-  narrativeCol1: string;
-  narrativeCol2: string;
+  narrativeLead?: string;
+  narrativeCol1?: string;
+  narrativeCol2?: string;
+  narrativeCombined?: string;
+  narrativeHighlights?: string[];
   showShowcase?: boolean;
   image?: string;
   imageAlt?: string;
@@ -54,6 +56,8 @@ const {
   narrativeLead,
   narrativeCol1,
   narrativeCol2,
+  narrativeCombined,
+  narrativeHighlights,
   showShowcase = true,
   image,
   imageAlt,
@@ -91,28 +95,69 @@ const {
         </h1>
 
         <!-- Lead Narrative -->
-        <div class="service-narrative-card">
-          <p class="narrative-lead">
-            <strong>PT Best Power Servis</strong> {narrativeLead}
-          </p>
-          <div class="narrative-divider"></div>
-          <div class="narrative-sub-grid">
-            <div class="narrative-col">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <p>{narrativeCol1}</p>
+        <div class={`service-narrative-card ${narrativeCombined ? 'enhanced-card' : ''}`}>
+          <span class="card-crosshair top-left"></span>
+          <span class="card-crosshair top-right"></span>
+          <span class="card-crosshair bottom-left"></span>
+          <span class="card-crosshair bottom-right"></span>
+
+          {narrativeCombined ? (
+            <div class="narrative-combined-wrap">
+              {narrativeLead && (
+                <div class="narrative-top-lead">
+                  <span class="narrative-brand-badge">PT BEST POWER SERVIS</span>
+                  <p class="narrative-lead-text">{narrativeLead}</p>
+                </div>
+              )}
+              <div class="narrative-combined-body">
+                <p class="narrative-body-text">
+                  <Fragment set:html={narrativeCombined} />
+                </p>
+              </div>
+              {narrativeHighlights && narrativeHighlights.length > 0 && (
+                <div class="narrative-highlights-pills">
+                  {narrativeHighlights.map((pill) => (
+                    <span class="highlight-pill">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>{pill}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
-            <div class="narrative-col">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-              <p>{narrativeCol2}</p>
-            </div>
-          </div>
+          ) : (
+            <>
+              {narrativeLead && (
+                <p class="narrative-lead">
+                  <strong>PT Best Power Servis</strong> {narrativeLead}
+                </p>
+              )}
+              <div class="narrative-divider"></div>
+              <div class="narrative-sub-grid">
+                {narrativeCol1 && (
+                  <div class="narrative-col">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>{narrativeCol1}</p>
+                  </div>
+                )}
+                {narrativeCol2 && (
+                  <div class="narrative-col">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <p>{narrativeCol2}</p>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         <div class="gold-accent-line"></div>
@@ -260,6 +305,133 @@ const {
     text-align: left;
     margin-bottom: 30px;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    position: relative;
+  }
+
+  /* Enhanced Industrial Combined Card */
+  .service-narrative-card.enhanced-card {
+    background: linear-gradient(145deg, rgba(19, 25, 36, 0.88) 0%, rgba(11, 14, 20, 0.96) 100%);
+    border: 1px solid rgba(201, 146, 42, 0.32);
+    border-left: 4px solid #e8b84b;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 0 30px rgba(201, 146, 42, 0.06);
+    backdrop-filter: blur(14px);
+  }
+
+  .card-crosshair {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+  }
+  .card-crosshair.top-left {
+    top: -1px; left: -1px;
+    border-top: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.top-right {
+    top: -1px; right: -1px;
+    border-top: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-left {
+    bottom: -1px; left: -1px;
+    border-bottom: 2px solid #e8b84b;
+    border-left: 2px solid #e8b84b;
+  }
+  .card-crosshair.bottom-right {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid #e8b84b;
+    border-right: 2px solid #e8b84b;
+  }
+
+  .narrative-top-lead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .narrative-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    background: rgba(201, 146, 42, 0.14);
+    border: 1px solid rgba(201, 146, 42, 0.45);
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #e8b84b;
+  }
+
+  .narrative-lead-text {
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.6;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .narrative-combined-body {
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 18px;
+  }
+
+  .narrative-body-text {
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+  }
+
+  .narrative-body-text strong {
+    color: #f3cf7a;
+    font-weight: 600;
+  }
+
+  .narrative-highlights-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .highlight-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(201, 146, 42, 0.25);
+    border-radius: 9999px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f3cf7a;
+    transition: all 0.25s ease;
+  }
+
+  .highlight-pill svg {
+    color: #e8b84b;
+    flex-shrink: 0;
+  }
+
+  .highlight-pill:hover {
+    background: rgba(201, 146, 42, 0.12);
+    border-color: rgba(201, 146, 42, 0.5);
+    transform: translateY(-1px);
   }
 
   .narrative-lead {

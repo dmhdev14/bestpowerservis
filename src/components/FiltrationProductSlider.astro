@@ -4,18 +4,17 @@
 ---
 
 <section class="filtration-catalog-section anim-slide-up" id="katalog-produk">
-  <!-- Section Heading -->
+  <!-- Section Heading & Switcher Tabs -->
   <div class="catalog-header text-center">
-    <div class="chip-badge">
-      <span class="chip-dot"></span>
-      <span>KATALOG SPESIFIKASI PRODUK</span>
+    <div class="catalog-switch-prompt">
+      <span class="prompt-badge">
+        <span class="prompt-dot"></span>
+        KATALOG SPESIFIKASI PRODUK
+      </span>
+      <p class="prompt-text">
+        Pilih kategori di bawah untuk beralih slide antara elemen filter pengganti dan bejana filtrasi:
+      </p>
     </div>
-    <h2 class="catalog-title">
-      KATALOG PRODUK <span class="gold-foil">&amp; SPESIFIKASI</span>
-    </h2>
-    <p class="catalog-subtitle">
-      Jelajahi spesifikasi teknis part number elemen filter pengganti dan varian bejana filtrasi industri kami di bawah ini.
-    </p>
 
     <!-- Main Navigation Switcher (2 Tabs) -->
     <div class="category-switcher" role="tablist" aria-label="Kategori Produk Filtrasi">
@@ -518,34 +517,38 @@
      ========================================= */
   .filtration-catalog-section {
     position: relative;
-    margin: 50px 0 30px;
+    margin: 20px 0 30px;
     padding: 0;
   }
 
   /* Header */
   .catalog-header {
     max-width: 900px;
-    margin: 0 auto 36px;
+    margin: 0 auto 28px;
     text-align: center;
   }
 
-  .chip-badge {
+  .catalog-switch-prompt {
+    margin-bottom: 20px;
+  }
+
+  .prompt-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px;
+    padding: 5px 14px;
     background: rgba(201, 146, 42, 0.08);
     border: 1px solid rgba(201, 146, 42, 0.3);
     border-radius: 9999px;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     color: #e8b84b;
     text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
-  .chip-dot {
+  .prompt-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -553,28 +556,11 @@
     box-shadow: 0 0 8px rgba(201, 146, 42, 0.8);
   }
 
-  .catalog-title {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: 0.02em;
-    color: #ffffff;
-    margin: 0 0 12px;
-    text-transform: uppercase;
-  }
-
-  .gold-foil {
-    background: linear-gradient(135deg, #d4a034 0%, #f3cf7a 50%, #b88628 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .catalog-subtitle {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.6;
-    margin: 0 auto 28px;
-    max-width: 680px;
+  .prompt-text {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.68);
+    margin: 0;
+    line-height: 1.5;
   }
 
   /* =========================================
