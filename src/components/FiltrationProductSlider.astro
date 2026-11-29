@@ -310,18 +310,45 @@ const vesselProducts = [
               <span class="badge-dot"></span>
               <strong>KATALOG FUEL FILTRATION VESSEL</strong>
             </div>
+            <!-- Mobile Counter (visible on mobile only) -->
+            <div class="vessel-mobile-counter" id="vesselMobileCounter">
+              <span id="vesselCurrentIndex">1</span> / <span>{vesselProducts.length}</span>
+            </div>
           </div>
 
-          <!-- Direct 4-Card Responsive Grid -->
+          <!-- Vessel Slider / Grid Wrapper -->
           <div class="vessel-grid-wrapper">
-            <div class="vessel-grid">
-              {vesselProducts.map((v) => (
+            <!-- Mobile Prev / Next Buttons (visible on mobile only) -->
+            <button
+              type="button"
+              class="vessel-nav-btn prev-btn"
+              id="vesselPrevBtn"
+              aria-label="Vessel Sebelumnya"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="vessel-nav-btn next-btn"
+              id="vesselNextBtn"
+              aria-label="Vessel Berikutnya"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="vessel-grid" id="vesselGridTrack">
+              {vesselProducts.map((v, idx) => (
                 <article
                   class="filter-card vessel-grid-card"
                   data-category={v.category}
                   data-full={v.image}
                   data-title={v.title}
                   data-brand={v.brand}
+                  data-index={idx}
                   role="button"
                   tabindex="0"
                   title={`Klik untuk memperbesar foto ${v.title}`}
@@ -356,6 +383,18 @@ const vesselProducts = [
                 </article>
               ))}
             </div>
+          </div>
+
+          <!-- Mobile Dots Pagination (visible on mobile only) -->
+          <div class="vessel-dots-wrapper" id="vesselDotsWrapper">
+            {vesselProducts.map((_, idx) => (
+              <button
+                type="button"
+                class={`slider-dot ${idx === 0 ? 'active' : ''}`}
+                data-vessel-dot={idx}
+                aria-label={`Pindah ke vessel ${idx + 1}`}
+              ></button>
+            ))}
           </div>
         </div>
       </div>
@@ -407,6 +446,10 @@ const vesselProducts = [
         if (index === 0) {
           renderFilterDots();
           setFilterPage(currentFilterPage);
+        } else if (index === 1) {
+          if (window.innerWidth <= 768) {
+            scrollVesselTo(currentVesselIndex);
+          }
         }
       }, 60);
     }
@@ -504,6 +547,70 @@ const vesselProducts = [
 
     renderFilterDots();
     setFilterPage(0);
+
+    // 2b. Mobile Slider Logic for Fuel Filtration Vessel (Swipe 1 card at a time on HP)
+    const vesselTrack = document.getElementById('vesselGridTrack');
+    const vesselPrev = document.getElementById('vesselPrevBtn');
+    const vesselNext = document.getElementById('vesselNextBtn');
+    const vesselDotsWrapper = document.getElementById('vesselDotsWrapper');
+    const vesselCurrentIndicator = document.getElementById('vesselCurrentIndex');
+    const vesselCards = document.querySelectorAll<HTMLElement>('.vessel-grid-card');
+
+    let currentVesselIndex = 0;
+
+    function updateVesselUI(index: number) {
+      currentVesselIndex = Math.max(0, Math.min(index, vesselCards.length - 1));
+      const dots = vesselDotsWrapper?.querySelectorAll('.slider-dot');
+      dots?.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentVesselIndex);
+      });
+      if (vesselCurrentIndicator) {
+        vesselCurrentIndicator.textContent = (currentVesselIndex + 1).toString();
+      }
+    }
+
+    function scrollVesselTo(index: number) {
+      if (!vesselTrack || !vesselCards[index]) return;
+      const targetCard = vesselCards[index];
+      const scrollPos = targetCard.offsetLeft - vesselTrack.offsetLeft;
+      vesselTrack.scrollTo({
+        left: scrollPos,
+        behavior: 'smooth'
+      });
+      updateVesselUI(index);
+    }
+
+    vesselPrev?.addEventListener('click', () => {
+      const target = currentVesselIndex > 0 ? currentVesselIndex - 1 : vesselCards.length - 1;
+      scrollVesselTo(target);
+    });
+
+    vesselNext?.addEventListener('click', () => {
+      const target = currentVesselIndex < vesselCards.length - 1 ? currentVesselIndex + 1 : 0;
+      scrollVesselTo(target);
+    });
+
+    vesselDotsWrapper?.querySelectorAll<HTMLButtonElement>('.slider-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-vessel-dot') || '0', 10);
+        scrollVesselTo(idx);
+      });
+    });
+
+    if (vesselTrack) {
+      let vesselScrollTimer: any = null;
+      vesselTrack.addEventListener('scroll', () => {
+        if (window.innerWidth > 768) return;
+        clearTimeout(vesselScrollTimer);
+        vesselScrollTimer = setTimeout(() => {
+          if (!vesselTrack) return;
+          const trackWidth = vesselTrack.clientWidth;
+          if (trackWidth <= 0) return;
+          const activeIndex = Math.round(vesselTrack.scrollLeft / trackWidth);
+          updateVesselUI(activeIndex);
+        }, 50);
+      }, { passive: true });
+    }
 
     // 3. Lightbox Modal (for both Replacement Filter and Vessel cards)
     function openLightbox(src: string) {
@@ -1120,8 +1227,20 @@ const vesselProducts = [
     }
   }
   /* =========================================
-     VESSEL DIRECT 4-CARD GRID
+     VESSEL DIRECT 4-CARD GRID / MOBILE SLIDER
      ========================================= */
+  .vessel-mobile-counter {
+    display: none;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #e8b84b;
+    letter-spacing: 0.08em;
+    background: rgba(201, 146, 42, 0.1);
+    border: 1px solid rgba(201, 146, 42, 0.3);
+    padding: 3px 10px;
+    border-radius: 9999px;
+  }
+
   .vessel-grid-wrapper {
     position: relative;
     padding: 30px 48px 30px;
@@ -1150,6 +1269,70 @@ const vesselProducts = [
     max-width: 90%;
   }
 
+  /* Vessel Mobile Slider Navigation Buttons (Hidden on Desktop) */
+  .vessel-nav-btn {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(18, 22, 32, 0.95);
+    border: 1px solid rgba(201, 146, 42, 0.6);
+    color: #e8b84b;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 10;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    padding: 0;
+  }
+
+  .vessel-nav-btn.prev-btn {
+    left: 4px;
+  }
+
+  .vessel-nav-btn.next-btn {
+    right: 4px;
+  }
+
+  .vessel-nav-btn:hover,
+  .vessel-nav-btn:active {
+    background: #e8b84b;
+    color: #0b0e14;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  /* Vessel Mobile Dots Pagination (Hidden on Desktop) */
+  .vessel-dots-wrapper {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0 20px;
+  }
+
+  .vessel-dots-wrapper .slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(201, 146, 42, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+
+  .vessel-dots-wrapper .slider-dot.active {
+    width: 28px;
+    border-radius: 9999px;
+    background: #e8b84b;
+    border-color: #e8b84b;
+    box-shadow: 0 0 12px rgba(201, 146, 42, 0.6);
+  }
+
   @media (max-width: 1024px) {
     .vessel-grid-wrapper {
       padding: 24px 28px 24px;
@@ -1160,23 +1343,57 @@ const vesselProducts = [
     }
   }
 
-  @media (max-width: 640px) {
-    .vessel-grid-wrapper {
-      padding: 16px 14px 20px;
+  /* Mobile Mode: 1 Image per Slide with Swipe & Controls */
+  @media (max-width: 768px) {
+    .vessel-mobile-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
-    .vessel-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .vessel-img-wrap {
-      padding: 10px;
-    }
-  }
 
-  @media (max-width: 440px) {
+    .vessel-nav-btn {
+      display: flex;
+    }
+
+    .vessel-dots-wrapper {
+      display: flex;
+    }
+
+    .vessel-grid-wrapper {
+      padding: 16px 44px 12px;
+      position: relative;
+    }
+
     .vessel-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
+      display: flex !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      scroll-behavior: smooth !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      gap: 16px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .vessel-grid::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .vessel-grid-card {
+      flex: 0 0 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      scroll-snap-align: center !important;
+      scroll-snap-stop: always !important;
+    }
+
+    .vessel-img-wrap {
+      aspect-ratio: 4 / 3;
+      padding: 14px;
     }
   }
 
