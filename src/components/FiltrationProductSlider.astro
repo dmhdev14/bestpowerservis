@@ -21,7 +21,7 @@ const filterProducts = [
     title: 'Coalescer & Separator Element',
     image: '/images/filters/filter-parker-coalescer.webp',
     badge: 'Water & Particulate',
-    desc: 'Elemen koaleser dua tahap untuk memisahkan kandungan air terlarut dan emulsi mikro pada solar dan biosolar B35/B40.',
+    desc: 'Elemen koaleser dua tahap untuk memisahkan kandungan air terlarut dan emulsi mikro pada solar dan biosolar.',
     specs: 'Efisiensi s/d 99.9% • Stage 1 & 2 Coalescing',
     compatiblePn: 'DI-63800TB, DI-644018TB, DFO-644PLF10, HOOP-64410, HXP-44405, DED664PLTB'
   },
@@ -375,7 +375,6 @@ const vesselProducts = [
       <div class="lightbox-img-wrap">
         <img src="" alt="Katalog Perbesar" id="lightboxImg" class="lightbox-img" />
       </div>
-      <div class="lightbox-caption-text" id="lightboxCaptionText"></div>
     </div>
   </div>
 </section>
@@ -387,7 +386,6 @@ const vesselProducts = [
     const catalogTrack = document.getElementById('catalogTrack');
     const lightbox = document.getElementById('catalogLightbox');
     const lightboxImg = document.getElementById('lightboxImg') as HTMLImageElement;
-    const lightboxCaption = document.getElementById('lightboxCaptionText');
     const lightboxClose = document.getElementById('lightboxClose');
     const lightboxBackdrop = document.getElementById('lightboxBackdrop');
 
@@ -508,12 +506,9 @@ const vesselProducts = [
     setFilterPage(0);
 
     // 3. Lightbox Modal (for both Replacement Filter and Vessel cards)
-    function openLightbox(src: string, caption = '') {
+    function openLightbox(src: string) {
       if (!lightbox || !lightboxImg) return;
       lightboxImg.src = src;
-      if (lightboxCaption) {
-        lightboxCaption.textContent = caption;
-      }
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -532,17 +527,13 @@ const vesselProducts = [
     allCards.forEach((wrap) => {
       wrap.addEventListener('click', () => {
         const fullSrc = wrap.getAttribute('data-full');
-        const title = wrap.getAttribute('data-title') || '';
-        const brand = wrap.getAttribute('data-brand') || '';
-        if (fullSrc) openLightbox(fullSrc, `${title} — ${brand}`);
+        if (fullSrc) openLightbox(fullSrc);
       });
       wrap.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           const fullSrc = wrap.getAttribute('data-full');
-          const title = wrap.getAttribute('data-title') || '';
-          const brand = wrap.getAttribute('data-brand') || '';
-          if (fullSrc) openLightbox(fullSrc, `${title} — ${brand}`);
+          if (fullSrc) openLightbox(fullSrc);
         }
       });
     });
@@ -1093,15 +1084,6 @@ const vesselProducts = [
     object-fit: contain;
   }
 
-  .lightbox-caption-text {
-    margin-top: 14px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #e8b84b;
-    letter-spacing: 0.05em;
-    text-align: center;
-  }
-
   /* =========================================
      RESPONSIVE BREAKPOINTS
      ========================================= */
@@ -1188,6 +1170,13 @@ const vesselProducts = [
     }
     .vessel-img-wrap {
       padding: 10px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .vessel-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
   }
 
