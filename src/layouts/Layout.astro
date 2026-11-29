@@ -410,6 +410,10 @@ const {
           height: 18px;
         }
       }
+
+      body.menu-open {
+        overflow: hidden !important;
+      }
     </style>
 
     <script>
@@ -588,6 +592,8 @@ const {
             mobileMenu.classList.toggle('open', shouldOpen);
             menuBtn.classList.toggle('active', shouldOpen);
             menuBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            if (navbar) navbar.classList.toggle('menu-open', shouldOpen);
+            document.body.classList.toggle('menu-open', shouldOpen);
           };
 
           menuBtn.addEventListener('click', (e: Event) => {

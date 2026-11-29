@@ -495,20 +495,22 @@ import { logoBase64 } from "../data/logo";
       padding: 16px;
     }
 
-    /* 88px clearance at bottom so fixed floating WhatsApp button never covers text */
+    /* Generous clearance so fixed floating WhatsApp button never covers text */
     .footer-bottom {
-      padding: 16px 0 88px;
+      padding: 20px 0 96px;
     }
 
     .footer-bottom-inner {
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
+      padding-right: 130px;
+      box-sizing: border-box;
     }
 
     .desktop-only,
     .footer-meta {
-      display: none;
+      display: none !important;
     }
 
     .footer-copyright {
