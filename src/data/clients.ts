@@ -126,6 +126,15 @@ export const clients: Client[] = [
     desc: 'Perusahaan solusi teknologi industri dan sistem rekayasa modern.',
     tag: 'Teknologi Industri',
   },
+  {
+    id: 'sany-makmur-perkasa',
+    name: 'PT Sany Makmur Perkasa',
+    shortName: 'Sany Makmur Perkasa',
+    category: 'Konstruksi & Properti',
+    logo: '/logos/sany-makmur-perkasa.webp',
+    desc: 'Distributor resmi alat berat dan mesin konstruksi SANY terkemuka di Indonesia.',
+    tag: 'Alat Berat & Konstruksi',
+  },
 ];
 
 export const clientCategories = [
